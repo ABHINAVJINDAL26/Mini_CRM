@@ -1,0 +1,47 @@
+# Register Admin
+curl -X POST http://localhost:3000/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Admin User", "email": "admin@example.com", "password": "password123", "role": "ADMIN"}'
+
+# Register Employee
+curl -X POST http://localhost:3000/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Employee User", "email": "emp@example.com", "password": "password123", "role": "EMPLOYEE"}'
+
+# Login Admin (Replace TOKEN with the access token received)
+curl -X POST http://localhost:3000/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email": "admin@example.com", "password": "password123"}'
+
+# Setup Token Variable (PowerShell example)
+# $Token = "YOUR_ACCESS_TOKEN_HERE"
+
+# Get All Users (Admin Only)
+curl -X GET http://localhost:3000/users \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE"
+
+# Create Customer (Admin Only)
+curl -X POST http://localhost:3000/customers \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Acme Corp", "email": "contact@acme.com", "phone": "+1234567890", "company": "Acme Inc"}'
+
+# Get Customers (Pagination + Search)
+curl -X GET "http://localhost:3000/customers?page=1&limit=5&search=Acme" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE"
+
+# Create Task (Admin Only) - Replace customerId/assignedTo with actual IDs
+curl -X POST http://localhost:3000/tasks \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE" \
+  -H "Content-Type: application/json" \
+  -d '{"title": "Follow up", "customerId": 1, "assignedTo": 2}'
+
+# Get Tasks
+curl -X GET http://localhost:3000/tasks \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE"
+
+# Update Task Status
+curl -X PATCH http://localhost:3000/tasks/1/status \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE" \
+  -H "Content-Type: application/json" \
+  -d '{"status": "IN_PROGRESS"}'
